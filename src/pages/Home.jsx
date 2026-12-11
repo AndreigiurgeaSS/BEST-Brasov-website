@@ -5,6 +5,7 @@ import WhatWeDo from "../sections/WhatWeDo";
 import WhatIsBest from "../sections/WhatIsBest";
 import VisionMission from "../sections/VisionMission";
 import CoreValues from "../sections/CoreValues";
+import Redirect35 from "../sections/Redirect35";
 
 const Home = () => {
   const { t, i18n } = useTranslation();
@@ -35,6 +36,7 @@ const Home = () => {
           <WhatIsBest />
           <VisionMission />
           <CoreValues />
+          <Redirect35 />
         </div>
       </div>
     </div>
