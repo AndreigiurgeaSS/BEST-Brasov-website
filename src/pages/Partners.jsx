@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ChevronRight, ChevronDown, ChevronsUpDown } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -23,31 +23,38 @@ const FOLDER_THEMES = [
     tab: "bg-white text-gray-900 border-[#4F0028]/25 dark:bg-[#FAF8F9] dark:text-gray-900 dark:border-rose-200/50",
     body: "bg-white border-[#4F0028]/25 dark:bg-[#FAF8F9] dark:border-rose-200/40",
     count: "text-[#4F0028]/70",
-    offset: "ml-3 sm:ml-4 md:ml-[18%]",
+    offset: "ml-3 sm:ml-4 md:ml-[20%]",
     flushLeftOnMobile: false,
   },
   {
     tab: "bg-rose-50 text-[#4F0028] border-[#4F0028]/25 dark:bg-[#2d0713] dark:text-rose-100 dark:border-rose-400/35",
     body: "bg-rose-50 border-[#4F0028]/25 dark:bg-[#24050f] dark:border-rose-400/30",
     count: "text-[#4F0028]/65 dark:text-rose-300/75",
-    offset: "ml-6 sm:ml-8 md:ml-[34%]",
+    offset: "ml-6 sm:ml-8 md:ml-[38%]",
     flushLeftOnMobile: false,
   },
   {
     tab: "bg-[#26040e] text-white border-[#4F0028]/60 dark:bg-[#190207] dark:text-rose-50 dark:border-rose-500/35",
     body: "bg-[#26040e] border-[#4F0028]/60 dark:bg-[#160206] dark:border-rose-500/30",
     count: "text-rose-300/75",
-    offset: "ml-9 sm:ml-12 md:ml-[48%]",
+    offset: "ml-9 sm:ml-12 md:ml-[56%]",
     flushLeftOnMobile: false,
   },
   {
     tab: "bg-[#F5EEF1] text-[#320606] border-[#4F0028]/25 dark:bg-[#EFE6EA] dark:text-[#2a040e] dark:border-rose-200/45",
     body: "bg-[#F5EEF1] border-[#4F0028]/25 dark:bg-[#EFE6EA] dark:border-rose-200/40",
     count: "text-[#4F0028]/70",
-    offset: "ml-12 sm:ml-16 md:ml-[62%]",
+    offset: "ml-12 sm:ml-16 md:ml-[66%]",
     flushLeftOnMobile: false,
   },
 ];
+
+const getGridClasses = (count) => {
+  if (count === 1) return "grid-cols-1 max-w-sm mx-auto";
+  if (count === 2) return "grid-cols-1 sm:grid-cols-2 max-w-2xl mx-auto";
+  if (count === 3) return "grid-cols-1 sm:grid-cols-3 max-w-4xl mx-auto";
+  return "grid-cols-2 md:grid-cols-3 lg:grid-cols-4";
+};
 
 const PartnerCard = ({ partner, large, t }) => {
   const [loaded, setLoaded] = useState(false);
@@ -55,7 +62,7 @@ const PartnerCard = ({ partner, large, t }) => {
   return (
     <div
       className={`relative flex flex-col overflow-hidden bg-white dark:bg-[#1a0303] rounded-2xl border border-[#4F0028]/25 lg:hover:border-[#4F0028]/65 dark:border-rose-500/30 shadow-sm lg:hover:shadow-lg transition-transform duration-200 group ${
-        large ? "min-h-[175px] sm:min-h-[215px]" : "min-h-[140px] sm:min-h-[175px]"
+        large ? "min-h-[175px] sm:min-h-[210px]" : "min-h-[145px] sm:min-h-[175px]"
       } lg:hover:-translate-y-1`}
     >
       <div className="flex-1 bg-white dark:bg-[#FAF8F9] flex items-center justify-center p-5 sm:p-6 pointer-events-none relative z-10">
@@ -67,7 +74,7 @@ const PartnerCard = ({ partner, large, t }) => {
           onLoad={() => setLoaded(true)}
           className={`object-contain w-full transition-[opacity,transform] duration-300 lg:group-hover:scale-105 ${
             loaded ? "opacity-100" : "opacity-0"
-          } ${large ? "max-h-20 sm:max-h-28" : "max-h-12 sm:max-h-16"}`}
+          } ${large ? "max-h-20 sm:max-h-24" : "max-h-14 sm:max-h-16"}`}
         />
       </div>
 
@@ -92,84 +99,55 @@ const PartnerCard = ({ partner, large, t }) => {
   );
 };
 
-const PartnerFolder = ({ section, index, isOpen, onToggle, t }) => {
+const PartnerFolder = ({ section, index, t }) => {
   const theme = FOLDER_THEMES[index % FOLDER_THEMES.length];
-  const countLabel = String(section.partners.length).padStart(2, "0");
+  const count = section.partners.length;
+  const countLabel = String(count).padStart(2, "0");
+  const isLarge = section.large || count <= 3;
 
   return (
-    <div
-      className={`relative transition-transform duration-200 ${
-        index > 0 ? "-mt-5 sm:-mt-6" : ""
-      } ${!isOpen ? "lg:hover:-translate-y-2" : ""}`}
+    <motion.section
+      initial={{ opacity: 0, y: 18 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{ duration: 0.3, delay: Math.min(index * 0.06, 0.25) }}
+      className={`relative ${index > 0 ? "-mt-4 sm:-mt-5" : ""}`}
       style={{ zIndex: 1 + index }}
     >
       {/* Tab-ul decalat al dosarului */}
       <div className={`${theme.offset} relative z-20 inline-block max-w-[calc(100%-0.5rem)]`}>
-        <button
-          type="button"
-          onClick={onToggle}
-          aria-expanded={isOpen}
-          className={`relative -mb-[1px] flex items-center justify-between gap-3 sm:gap-7 px-4 sm:px-6 pt-2.5 pb-2.5 sm:pt-3 sm:pb-3 rounded-t-2xl border border-b-0 shadow-sm cursor-pointer select-none transition-colors ${theme.tab}`}
+        <div
+          className={`relative -mb-[1px] flex items-center justify-between gap-3 sm:gap-7 px-4 sm:px-6 pt-2.5 pb-2.5 sm:pt-3 sm:pb-3 rounded-t-2xl border border-b-0 shadow-sm select-none ${theme.tab}`}
         >
-          <span className="font-extrabold text-xs sm:text-sm md:text-[15px] tracking-tight truncate">
+          <h2 className="font-extrabold text-xs sm:text-sm md:text-[15px] tracking-tight truncate">
             {section.title}
+          </h2>
+          <span className={`text-[10px] sm:text-xs font-black tabular-nums flex-shrink-0 ${theme.count}`}>
+            {countLabel}
           </span>
-          <span className="flex items-center gap-1.5 flex-shrink-0">
-            <span className={`text-[10px] sm:text-xs font-black tabular-nums ${theme.count}`}>
-              {countLabel}
-            </span>
-            <ChevronDown
-              size={15}
-              className={`transition-transform duration-200 ${theme.count} ${
-                isOpen ? "rotate-180" : ""
-              }`}
-            />
-          </span>
-        </button>
+        </div>
       </div>
 
-      {/* Corpul dosarului — montează logo-urile STRICT când e deschis (0 lag pe mobil) */}
+      {/* Corpul dosarului — deschis permanent */}
       <div
         className={`relative z-10 rounded-2xl sm:rounded-3xl ${
           theme.flushLeftOnMobile ? "rounded-tl-none md:rounded-tl-3xl" : ""
         } border shadow-md dark:shadow-black/50 overflow-hidden transition-colors ${theme.body}`}
       >
-        <button
-          type="button"
-          onClick={onToggle}
-          aria-label={`Toggle ${section.title}`}
-          className={`w-full block cursor-pointer ${
-            isOpen ? "h-4 sm:h-5" : "h-10 sm:h-12"
-          }`}
-        />
-
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.18, ease: "easeOut" }}
-            className="px-4 sm:px-7 pb-10 sm:pb-12 pt-1"
-          >
-            <div
-              className={`grid gap-4 sm:gap-5 ${
-                section.large
-                  ? "grid-cols-1 sm:grid-cols-2 max-w-3xl mx-auto"
-                  : "grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
-              }`}
-            >
-              {section.partners.map((partner, idx) => (
-                <PartnerCard
-                  key={`${partner.name}-${idx}`}
-                  partner={partner}
-                  large={section.large}
-                  t={t}
-                />
-              ))}
-            </div>
-          </motion.div>
-        )}
+        <div className="px-4 sm:px-7 py-6 sm:py-8 pb-10 sm:pb-12">
+          <div className={`grid gap-4 sm:gap-5 ${getGridClasses(count)}`}>
+            {section.partners.map((partner, idx) => (
+              <PartnerCard
+                key={`${partner.name}-${idx}`}
+                partner={partner}
+                large={isLarge}
+                t={t}
+              />
+            ))}
+          </div>
+        </div>
       </div>
-    </div>
+    </motion.section>
   );
 };
 
@@ -218,22 +196,7 @@ const Partners = () => {
     [t]
   );
 
-  const [openIds, setOpenIds] = useState(() =>
-    sections[0]?.id ? [sections[0].id] : []
-  );
-
-  const allExpanded = openIds.length === sections.length;
   const totalPartners = sections.reduce((sum, s) => sum + s.partners.length, 0);
-
-  const handleToggle = (id) => {
-    setOpenIds((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
-    );
-  };
-
-  const handleToggleAll = () => {
-    setOpenIds(allExpanded ? [] : sections.map((s) => s.id));
-  };
 
   return (
     <div className="pt-28 lg:pt-32 pb-24 min-h-screen bg-gray-50 dark:bg-gradient-to-b dark:from-[#320606] dark:via-[#1e0303] dark:to-[#110101] transition-colors duration-300 overflow-x-clip">
@@ -259,41 +222,15 @@ const Partners = () => {
           </motion.p>
         </div>
 
-        <div className="flex justify-end mb-5 px-1 sm:px-3">
-          <button
-            type="button"
-            onClick={handleToggleAll}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white dark:bg-white/10 border border-gray-200 dark:border-white/15 text-xs font-extrabold uppercase tracking-wider text-gray-800 dark:text-rose-100 shadow-sm hover:border-[#4F0028]/40 transition-colors cursor-pointer"
-          >
-            <ChevronsUpDown size={14} />
-            <span>
-              {allExpanded
-                ? isRO
-                  ? "Restrânge tot"
-                  : "Collapse all"
-                : isRO
-                ? "Extinde tot"
-                : "Expand all"}
-            </span>
-          </button>
-        </div>
-
-        {/* Sertar izolat (z-10) => rămâne mereu sub butonul MENU (z-[90]) */}
+        {/* Sertar izolat cu toate dosarele deschise */}
         <div className="isolate relative z-10">
           <div className="relative px-0.5 sm:px-3">
             {sections.map((section, index) => (
-              <PartnerFolder
-                key={section.id}
-                section={section}
-                index={index}
-                isOpen={openIds.includes(section.id)}
-                onToggle={() => handleToggle(section.id)}
-                t={t}
-              />
+              <PartnerFolder key={section.id} section={section} index={index} t={t} />
             ))}
           </div>
 
-          <div className="relative z-20 -mt-6 sm:-mt-7 rounded-2xl sm:rounded-3xl bg-white dark:bg-[#180205] border border-[#4F0028]/25 dark:border-rose-400/25 shadow-lg dark:shadow-black/60 overflow-hidden">
+          <div className="relative z-20 -mt-5 sm:-mt-6 rounded-2xl sm:rounded-3xl bg-white dark:bg-[#180205] border border-[#4F0028]/25 dark:border-rose-400/25 shadow-lg dark:shadow-black/60 overflow-hidden">
             <div className="h-2.5 sm:h-3 bg-gradient-to-b from-gray-100 to-white dark:from-white/10 dark:to-transparent border-b border-gray-200/80 dark:border-white/10" />
             <div className="py-6 sm:py-8 flex flex-col items-center justify-center gap-3">
               <div className="w-24 sm:w-32 h-3.5 sm:h-4 rounded-full bg-[#320606] dark:bg-[#090001] shadow-[inset_0_2px_6px_rgba(0,0,0,0.65)] ring-1 ring-black/10 dark:ring-rose-500/20" />
