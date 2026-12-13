@@ -234,7 +234,6 @@ const ArcWheel = () => {
     snapWheelToIndex(getIndexFromPath(location.pathname));
   }, [clearTimers, resetDragState, snapWheelToIndex, getIndexFromPath, location.pathname]);
 
-  // Tap în afara roții o dezactivează automat
   useEffect(() => {
     if (!isActivated) return;
     const handleOutside = (e) => {
@@ -246,7 +245,6 @@ const ArcWheel = () => {
     return () => window.removeEventListener("pointerdown", handleOutside);
   }, [isActivated, deactivateWheel]);
 
-  // Butonul X: dacă rulează timer-ul anulează navigarea; altfel dezactivează roata
   const handleCancelOrClose = useCallback(
     (e) => {
       e?.stopPropagation();
@@ -320,7 +318,6 @@ const ArcWheel = () => {
     };
   }, [clearTimers]);
 
-  // Pointer Events active DOAR după ce utilizatorul a activat roata prin click/tap
   const onPointerDown = useCallback(
     (e) => {
       if (!isActivated) return;
@@ -389,7 +386,6 @@ const ArcWheel = () => {
     };
   }, [isActivated, onPointerMove, finishPointerDrag, resetDragState]);
 
-  // Când e activată, blochează scroll-ul paginii pe touchmove strict în interiorul roții
   useEffect(() => {
     if (!isActivated) return;
     const el = wheelRef.current;
@@ -412,14 +408,25 @@ const ArcWheel = () => {
       ref={wheelRef}
       onPointerDown={onPointerDown}
       onDragStart={(e) => e.preventDefault()}
-      className={`relative select-none rounded-3xl transition-all duration-250 ${
+      className={`relative select-none transition-all duration-300 ${
         isActivated
-          ? "touch-none cursor-grab active:cursor-grabbing bg-white/[0.04] ring-1 ring-white/20 shadow-[0_0_28px_rgba(255,255,255,0.06)]"
+          ? "touch-none cursor-grab active:cursor-grabbing"
           : "touch-pan-y cursor-pointer"
       }`}
       style={{ width: "310px", height: "270px", flexShrink: 0 }}
     >
-      {/* Strat de protecție când roata e inactivă: lasă scroll-ul liber și activează roata DOAR la tap/click clar */}
+      {/* Glow radial difuz când roata e activă (fără chenar/pătrat) */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute -inset-6 rounded-full transition-opacity duration-300 ${
+          isActivated ? "opacity-100" : "opacity-0"
+        }`}
+        style={{
+          background:
+            "radial-gradient(circle at 52% 50%, rgba(253, 164, 175, 0.14) 0%, rgba(255, 255, 255, 0.04) 45%, transparent 72%)",
+        }}
+      />
+
       {!isActivated && (
         <button
           type="button"
@@ -429,7 +436,6 @@ const ArcWheel = () => {
         />
       )}
 
-      {/* ── Arc SVG Secționat care se rotește fizic odată cu textele ── */}
       <svg
         viewBox="0 0 310 270"
         width="310"
@@ -462,7 +468,7 @@ const ArcWheel = () => {
                 key={seg.id}
                 d={seg.d}
                 fill="none"
-                stroke={isActivated ? "rgba(255,255,255,0.34)" : "rgba(255,255,255,0.2)"}
+                stroke={isActivated ? "rgba(255,255,255,0.38)" : "rgba(255,255,255,0.2)"}
                 strokeWidth="2"
                 strokeLinecap="round"
               />
@@ -476,18 +482,22 @@ const ArcWheel = () => {
           stroke={isCountingDown ? "#34d399" : "#ffffff"}
           strokeWidth={isActivated ? "3.6" : "2.8"}
           strokeLinecap="round"
-          className="transition-colors duration-200"
+          style={{
+            filter: isActivated
+              ? "drop-shadow(0 0 8px rgba(255, 255, 255, 0.65))"
+              : "none",
+          }}
+          className="transition-all duration-200"
         />
 
         <circle
           cx={ARC_CX + ARC_R - 18}
           cy={ARC_CY}
-          r="2.5"
-          fill={isCountingDown ? "#34d399" : "rgba(255,255,255,0.7)"}
+          r={isActivated ? "3" : "2.5"}
+          fill={isCountingDown ? "#34d399" : isActivated ? "#ffffff" : "rgba(255,255,255,0.7)"}
         />
       </svg>
 
-      {/* ── Preview + Activare / Timer cu Buton X în concavitatea arcului ── */}
       <div
         className="absolute top-1/2 -translate-y-1/2 left-0 pr-3 text-right z-20"
         style={{ width: `${ARC_CX + ARC_R - 26}px` }}
@@ -567,7 +577,6 @@ const ArcWheel = () => {
         </AnimatePresence>
       </div>
 
-      {/* ── Etichetele paginilor pe exteriorul arcului ── */}
       {visibleOffsets.map((offset) => {
         const idx = mod(activeIdx + offset, N);
         const pos = polarToCartesian(ARC_CX, ARC_CY, ARC_R, offset * SPREAD);
@@ -666,7 +675,6 @@ const Footer = () => {
 
   return (
     <footer className="relative overflow-hidden bg-gradient-to-b from-[#4F0028] to-[#320019] dark:from-[#1d0208] dark:to-[#0f0103] text-gray-200 pt-14 pb-24 lg:pb-8 border-t border-white/10 dark:border-rose-950/60 transition-colors duration-300">
-      {/* Watermark uriaș BEST în fundal */}
       <div
         aria-hidden="true"
         className="pointer-events-none select-none absolute bottom-16 lg:bottom-2 left-1/2 -translate-x-1/2 text-[110px] sm:text-[180px] lg:text-[230px] font-black tracking-tighter text-white/[0.035] leading-none whitespace-nowrap"
@@ -724,12 +732,12 @@ const Footer = () => {
 
             <div className="flex flex-col gap-2.5 w-full">
               <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-rose-200/60 dark:text-gray-500 text-center">
-                Contacts
+                {t("footer.contacts")}
               </p>
               <CopyableContact
                 label="Email"
-                value="bv-board@BEST-eu.org"
-                displayValue="bv-board@BEST-eu.org"
+                value="brasov@best-eu.org"
+                displayValue="brasov@best-eu.org"
                 Icon={Mail}
                 copiedText={t("footer.copied")}
               />
