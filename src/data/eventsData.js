@@ -5,54 +5,63 @@
 //   1) O singură zi:         date: "2026-11-30"
 //   2) Mai multe zile:       dates: ["2026-11-14", "2026-11-15"]
 //   3) Interval (de la-până): startDate: "2026-11-24", endDate: "2026-11-28"
+//
+// Pentru cele 2 poze per eveniment (landscape 16:9, min 1200x675px), adaugă câmpul:
+//   photos: ["/images/events/nume1.webp", "/images/events/nume2.webp"],
 
 export const externalEvents = [
-  
   {
     titleKey: "eventsData.external.hackathon.title",
     descKey: "eventsData.external.hackathon.desc",
-    image: "/images/events/hackathon.png",
+    image: "/images/events/hackathon.webp",
+    photos: ["/images/events/hkt1.webp", "/images/events/hkt2.webp"],
     link: "https://hackathon.bestbrasov.ro",
     // dates: ["2026-11-14", "2026-11-15"],
   },
   {
     titleKey: "eventsData.external.btw.title",
     descKey: "eventsData.external.btw.desc",
-    image: "/images/events/btw.png",
+    image: "/images/events/btw.webp",
+    photos: ["/images/events/btw1.webp", "/images/events/btw2.webp"],
     link: "https://btw.bestbrasov.ro",
-    startDate: "2026-11-17", 
-    endDate: "2026-11-21",   
+    startDate: "2026-11-17",
+    endDate: "2026-11-21",
   },
   {
     titleKey: "eventsData.external.bit.title",
     descKey: "eventsData.external.bit.desc",
-    image: "/images/events/bit.png",
+    image: "/images/events/bit.webp",
+    photos: ["/images/events/bit1.webp", "/images/events/bit2.webp"],
     link: "https://bit.bestbrasov.ro",
     // date: "2026-00-00",
   },
   {
     titleKey: "eventsData.external.bcds.title",
     descKey: "eventsData.external.bcds.desc",
-    image: "/images/events/bcds.png",
+    image: "/images/events/bcds.webp",
+    photos: ["/images/events/bcds1.webp", "/images/events/bcds2.webp"],
     link: "https://bcds.bestbrasov.ro",
     // date: "2027-03-18",
   },
   {
     titleKey: "eventsData.external.bcd.title",
     descKey: "eventsData.external.bcd.desc",
-    image: "/images/events/bcd.png",
+    image: "/images/events/bcd.webp",
+    photos: ["/images/events/bcd1.webp", "/images/events/bcd2.webp"],
     link: "https://bcd.bestbrasov.ro",
   },
   {
     titleKey: "eventsData.external.courses.title",
     descKey: "eventsData.external.courses.desc",
-    image: "/images/events/BEST-Courses.png",
+    image: "/images/events/BEST-Courses.webp",
+    photos: ["/images/events/summer1.webp", "/images/events/summer2.webp"],
     link: "https://studyandtravel.bestbrasov.ro",
   },
   {
     titleKey: "eventsData.external.gala.title",
     descKey: "eventsData.external.gala.desc",
-    image: "/images/events/GalaAniversare.png",
+    image: "/images/events/GalaAniversare.webp",
+    // photos: ["/images/events/gala1.webp", "/images/events/gala2.webp"],
   },
 ];
 
@@ -60,14 +69,16 @@ export const internalEvents = [
   {
     titleKey: "eventsData.internal.mw.title",
     descKey: "eventsData.internal.mw.desc",
-    image: "/images/events/Mw.jpeg",
+    image: "/images/events/Mw.webp",
+    // photos: ["/images/events/mw1.webp", "/images/events/mw2.webp"],
     // startDate: "2026-11-20",
     // endDate: "2026-11-22",
   },
   {
     titleKey: "eventsData.internal.ai.title",
     descKey: "eventsData.internal.ai.desc",
-    image: "/images/events/AI.jpg",
+    image: "/images/events/AI.webp",
+    // photos: ["/images/events/ai1.webp", "/images/events/ai2.webp"],
     // date: "2026-12-12",
   },
 ];
