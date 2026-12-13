@@ -9,9 +9,18 @@ export const siteConfig = {
   // false = Recrutări ÎNCHISE (bara CLOSED gri + tooltip informativ)
   isRecruitmentOpen: false,
 
+  // Formularul de redirecționare 3,5% (Formularul 230)
+  // Perioada activă anual: 1 Ianuarie – 25 Mai
+  redirect35: {
+    // Schimbă în `true` pe 1 Ianuarie și înapoi în `false` după 25 Mai
+    isOpen: false,
+    // Pune aici link-ul final către formular (ex: redirectioneaza.ro/best-brasov)
+    url: "https://redirectioneaza.ro/",
+  },
+
   // Datele oficiale de contact (folosite în Footer și în pagina Join Us -> Contact)
   contact: {
-    email: "bv-board@BEST-eu.org",
+    email: "brasov@best-eu.org",
     phone: "+40730827778",
     phoneDisplay: "+40 730 827 778",
   },
@@ -24,7 +33,7 @@ export const siteConfig = {
     faqRO:
       "https://docs.google.com/forms/d/e/1FAIpQLSc7SYTuLF4KmYz6FsPWmG41ciPwAqV5CVUNdhuo0762JB5GmA/viewform?embedded=true",
 
-    // Formularul de recrutare 
+    // Formularul de recrutare
     recruitment:
       "https://docs.google.com/forms/d/e/1FAIpQLSc.../viewform?embedded=true",
   },

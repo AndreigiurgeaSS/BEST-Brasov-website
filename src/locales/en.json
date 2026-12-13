@@ -31,7 +31,7 @@
     }
   },
 
-  "_SECTION_2": "---------------- 2. HOME PAGE (HERO, WHAT IS BEST, WHAT WE DO, VALUES) ----------------",
+  "_SECTION_2": "---------------- 2. HOME PAGE (HERO, WHAT IS BEST, WHAT WE DO, VALUES, 3.5%) ----------------",
   "hero": {
     "pageTitle": "BEST Brașov | Developing students since 1997",
     "tag": "Board of European Students of Technology",
@@ -125,6 +125,19 @@
         "desc": "We learn from every project, every event, and even a simple coffee chat with another BEST member."
       }
     ]
+  },
+  "redirect35": {
+    "badge": "Form 230 · Tax Redirection",
+    "titleStart": "Redirect",
+    "titleHighlight": "3.5%",
+    "titleEnd": "of your income tax",
+    "description": "It costs you nothing and takes under 2 minutes. By redirecting 3.5% of your annual income tax to BEST Brașov, you directly support free trainings, technical competitions, and student opportunities in Brașov.",
+    "period": "Available every year between January 1 – May 25",
+    "zeroCost": "Zero cost for you",
+    "closedBtn": "Form Currently Closed",
+    "closedNote": "Opens on January 1 (available Jan 1 – May 25).",
+    "openBtn": "Fill Out Form 230",
+    "openNote": "Quick online submission · Valid until May 25."
   },
 
   "_SECTION_3": "---------------- 3. DEPARTMENTS PAGE ----------------",
@@ -288,7 +301,7 @@
       "cardTitle": "Seasonal Courses Across Europe",
       "cardDesc": "Every season, students from Transilvania University can apply to academic and cultural courses hosted by other BEST local groups across Europe, while each summer we welcome international students right here in Brașov.",
       "abroadTitle": "Outgoing Offers (Europe)",
-      "abroadDesc": "Apply in Autumn, Spring, and Summer to travel abroad. Accommodation, meals, and academic sessions are covered.",
+      "abroadDesc": "Apply in Autumn, Winter, Spring, and Summer to travel abroad. Accommodation, meals, and academic sessions are included for a small fee.",
       "localSummerTitle": "Brașov Summer Course",
       "localSummerDesc": "Our local edition organized every summer in Brașov for 20 to 30 international technology students.",
       "ctaBtn": "Explore Available Courses",
@@ -297,6 +310,7 @@
       "portalHighlight": "Check out active destinations, the application guide, and seasonal deadlines on our courses portal.",
       "statDays": "Days / Course",
       "statCountries": "Countries",
+      "statMealsValue": "Low fee",
       "statMeals": "Lodging & Meals"
     },
     "carousel": {
@@ -331,7 +345,7 @@
       },
       "gala": {
         "title": "Anniversary Gala",
-        "desc": "The Anniversary Gala is an event that we organize every 5 years, the most recent one was last year when we celebrated 25 years of activity. Within it, we present our activity to all partners, be they technical or academic, and publicly thank them for all the help provided."
+        "desc": "The Anniversary Gala is an event that we organize every 5 years, the most recent one was in 2025 when we celebrated 25 years of activity. Within it, we present our activity to all partners, be they technical or academic, and publicly thank them for all the help provided."
       }
     },
     "internal": {

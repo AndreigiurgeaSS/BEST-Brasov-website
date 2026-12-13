@@ -31,7 +31,7 @@
     }
   },
 
-  "_SECTIUNEA_2": "---------------- 2. PAGINA PRINCIPALA (HERO, CE ESTE BEST, CU CE NE OCUPAM, VALORI) ----------------",
+  "_SECTIUNEA_2": "---------------- 2. PAGINA PRINCIPALA (HERO, CE ESTE BEST, CU CE NE OCUPAM, VALORI, 3.5%) ----------------",
   "hero": {
     "pageTitle": "BEST Brașov | Dezvoltăm studenți din 1997",
     "tag": "Board of European Students of Technology",
@@ -125,6 +125,19 @@
         "desc": "Învățăm din fiecare proiect, eveniment sau chiar dintr-o simplă discuție la cafea cu un alt membru BEST."
       }
     ]
+  },
+  "redirect35": {
+    "badge": "Formularul 230 · Redirecționare Impozit",
+    "titleStart": "Redirecționează",
+    "titleHighlight": "3,5%",
+    "titleEnd": "din impozitul pe venit",
+    "description": "Nu te costă nimic și durează sub 2 minute. Redirecționând 3,5% din impozitul pe venit către BEST Brașov, susții direct organizarea de training-uri gratuite, competiții tehnice și oportunități pentru studenții din Brașov.",
+    "period": "Disponibil anual în perioada 1 Ianuarie – 25 Mai",
+    "zeroCost": "Cost 0 pentru tine",
+    "closedBtn": "Formular închis momentan",
+    "closedNote": "Se activează pe 1 Ianuarie (perioada 1 Ianuarie – 25 Mai).",
+    "openBtn": "Completează Formularul",
+    "openNote": "Completare online în 2 minute · Până pe 25 Mai."
   },
 
   "_SECTIUNEA_3": "---------------- 3. PAGINA DEPARTAMENTE ----------------",
@@ -288,7 +301,7 @@
       "cardTitle": "Cursuri de Sezon în Europa",
       "cardDesc": "În fiecare sezon, studenții Universității Transilvania pot aplica la cursuri academice și culturale organizate de alte grupuri BEST din Europa, iar în fiecare vară găzduim studenți internaționali chiar aici, la Brașov.",
       "abroadTitle": "Oferte Externe (Europa)",
-      "abroadDesc": "Aplică toamna, primăvara și vara pentru a călători în străinătate. Cazarea, mesele și cursurile sunt asigurate.",
+      "abroadDesc": "Aplică toamna, iarna, primăvara și vara pentru a călători în străinătate. Cazarea, mesele și cursurile sunt incluse contra unei taxe simbolice.",
       "localSummerTitle": "Cursul de Vară la Brașov",
       "localSummerDesc": "Ediția noastră locală organizată în fiecare vară la Brașov pentru 20-30 de studenți internaționali.",
       "ctaBtn": "Explorează Cursurile Active",
@@ -297,6 +310,7 @@
       "portalHighlight": "Vezi destinațiile active, ghidul de aplicare și termenele limită pe portalul nostru dedicat cursurilor BEST.",
       "statDays": "Zile / Curs",
       "statCountries": "Țări",
+      "statMealsValue": "Taxă mică",
       "statMeals": "Cazare & Masă"
     },
     "carousel": {
@@ -331,7 +345,7 @@
       },
       "gala": {
         "title": "Gala Aniversară",
-        "desc": "Gala Aniversară este un eveniment pe care îl organizăm o dată la 5 ani (cel mai recent fiind anul trecut, la împlinirea a 25 de ani de activitate). În cadrul acesteia, ne prezentăm activitatea partenerilor noștri tehnici și academici și le mulțumim public pentru tot sprijinul acordat."
+        "desc": "Gala Aniversară este un eveniment pe care îl organizăm o dată la 5 ani (cel mai recent fiind în 2025, la împlinirea a 25 de ani de activitate). În cadrul acesteia, ne prezentăm activitatea partenerilor noștri tehnici și academici și le mulțumim public pentru tot sprijinul acordat."
       }
     },
     "internal": {
