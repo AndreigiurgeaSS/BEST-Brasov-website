@@ -1,15 +1,12 @@
 import { motion } from "framer-motion";
 import { HeartHandshake, CalendarClock, ArrowUpRight, Lock } from "lucide-react";
 import { useTranslation } from "react-i18next";
-
-// Schimbă în `true` pe 1 Ianuarie și înapoi în `false` după 25 Mai
-const IS_FORM_OPEN = false;
-
-// Link-ul extern către formularul de 3,5% (ex: redirectioneaza.ro/best-brasov)
-const FORM_35_URL = "https://redirectioneaza.ro/"; // <-- Pune aici link-ul final când e gata
+import { siteConfig } from "../config/siteConfig";
 
 const Redirect35 = () => {
   const { t } = useTranslation();
+  const isFormOpen = siteConfig.redirect35?.isOpen ?? false;
+  const formUrl = siteConfig.redirect35?.url || "https://redirectioneaza.ro/";
 
   return (
     <section className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 relative">
@@ -64,10 +61,10 @@ const Redirect35 = () => {
                 {t("redirect35.zeroCost")}
               </p>
 
-              {IS_FORM_OPEN ? (
+              {isFormOpen ? (
                 <>
                   <a
-                    href={FORM_35_URL}
+                    href={formUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-white text-[#4F0028] hover:bg-rose-50 font-black text-sm uppercase tracking-wider shadow-lg hover:-translate-y-0.5 transition-all group"
