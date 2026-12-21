@@ -13,9 +13,11 @@ const Hero = () => {
       targetSection.scrollIntoView({ behavior: "smooth" });
       setTimeout(() => {
         window.isAutoScrolling = false;
-      }, 1000);
+      }, 100);
     }
   };
+
+
 
   return (
     <section
