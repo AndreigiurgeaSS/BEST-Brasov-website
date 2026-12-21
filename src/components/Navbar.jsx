@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { createPortal } from "react-dom";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
   Menu,
   X,
@@ -13,12 +13,14 @@ import {
   Users,
   Handshake,
   HelpCircle,
+  Heart,
   ArrowRight,
   ChevronRight,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { useEcoMode } from "../context/EcoModeContext";
+import { siteConfig } from "../config/siteConfig";
 
 const COLORS = ["#ff4d6d", "#ff9f1c", "#2ec4b6", "#4cc9f0", "#f72585", "#ffffff", "#ffd60a"];
 const PARTICLE_COUNT = 36;
@@ -216,7 +218,6 @@ const EcoModeButton = ({ isEcoMode, showAutoPulse, onClick, isRO }) => {
   );
 };
 
-// Sincronizează <meta name="theme-color"> și fundalul <html> cu tema activă a site-ului
 function syncBrowserChromeTheme(dark) {
   const root = document.documentElement;
   root.style.backgroundColor = dark ? "#140202" : "#f9fafb";
@@ -243,9 +244,12 @@ const Navbar = () => {
   const joinBtnRef = useRef(null);
   const backdropRef = useRef(null);
   const location = useLocation();
+  const navigate = useNavigate();
 
   const { t, i18n } = useTranslation();
   const { isEcoMode, wasAutoEnabled, toggleEcoMode } = useEcoMode();
+
+  const isRedirectOpen = Boolean(siteConfig?.redirect35?.isOpen);
 
   const initialLang =
     i18n.language && i18n.language.toLowerCase().startsWith("ro") ? "RO" : "EN";
@@ -257,6 +261,27 @@ const Navbar = () => {
     setLang(nextLang);
     i18n.changeLanguage(nextLang.toLowerCase());
   };
+
+  const handleGoToRedirect35 = useCallback(() => {
+    setIsOpen(false);
+    const scrollToTarget = () => {
+      const target = document.getElementById("redirect-35");
+      if (target) {
+        window.isAutoScrolling = true;
+        target.scrollIntoView({ behavior: "smooth", block: "center" });
+        setTimeout(() => {
+          window.isAutoScrolling = false;
+        }, 1000);
+      }
+    };
+
+    if (location.pathname !== "/") {
+      navigate("/");
+      setTimeout(scrollToTarget, 220);
+    } else {
+      scrollToTarget();
+    }
+  }, [location.pathname, navigate]);
 
   useEffect(() => {
     if (!wasAutoEnabled || !isEcoMode) return;
@@ -293,7 +318,6 @@ const Navbar = () => {
     setIsOpen(false);
   }, [location.pathname]);
 
-  // ── Scroll Lock lejer (fără position: fixed pe body => zero reflow lag) ──
   useEffect(() => {
     const html = document.documentElement;
     const body = document.body;
@@ -312,7 +336,6 @@ const Navbar = () => {
     };
   }, [isOpen]);
 
-  // Blochează touch-scroll-ul strict pe zona blurată din stânga meniului
   useEffect(() => {
     if (!isOpen) return;
     const el = backdropRef.current;
@@ -403,6 +426,10 @@ const Navbar = () => {
     { name: t("nav.faq"), path: "/faq", icon: HelpCircle },
   ];
 
+  const redirectTooltip = isRO
+    ? "Susține BEST gratuit (3,5%)"
+    : "Support BEST for free (3.5%)";
+
   return (
     <>
       {confettiOrigin && (
@@ -413,7 +440,7 @@ const Navbar = () => {
         />
       )}
 
-      {/* ── Top Navbar (pe mobil se ascunde fin când drawer-ul e deschis => ZERO logo dublat) ── */}
+      {/* Top Navbar */}
       <header
         className={`fixed top-0 left-0 w-full z-50 transition-[transform,opacity] duration-250 will-change-transform pointer-events-none lg:pointer-events-auto
           ${isVisible || isOpen ? "translate-y-0" : "-translate-y-full"}
@@ -440,7 +467,7 @@ const Navbar = () => {
                     />
                   </Link>
 
-                  {/* Desktop: Separator discret + Capsulă unificată [Eco | EN/RO | Temă] */}
+                  {/* Desktop: Separator + Capsulă unificată [Eco | EN/RO | Temă] */}
                   <div className="hidden lg:flex items-center gap-4">
                     <span aria-hidden="true" className="w-px h-7 bg-white/20 dark:bg-white/15" />
 
@@ -466,7 +493,7 @@ const Navbar = () => {
                   </div>
                 </div>
 
-                {/* Desktop links */}
+                {/* Desktop links + Join Us! + Separator + Inimioară 3,5% împinsă spre dreapta */}
                 <div className="hidden lg:flex space-x-6 items-center">
                   {navLinks.map((link) => {
                     const isActive = location.pathname === link.path;
@@ -494,6 +521,26 @@ const Navbar = () => {
                   >
                     <span className="relative z-10">{t("nav.join")}</span>
                   </Link>
+
+                  <div className="flex items-center gap-4 !ml-5 pl-5 border-l border-white/15 flex-shrink-0">
+                    <div className="relative group/heart">
+                      <button
+                        type="button"
+                        onClick={handleGoToRedirect35}
+                        aria-label={redirectTooltip}
+                        className="relative w-10 h-10 rounded-full bg-rose-500 hover:bg-rose-400 text-white flex items-center justify-center shadow-md hover:shadow-lg transition-transform hover:-translate-y-0.5 cursor-pointer"
+                      >
+                        {isRedirectOpen && !isEcoMode && (
+                          <span className="absolute inset-0 rounded-full border-2 border-rose-300 animate-ping opacity-75 pointer-events-none" />
+                        )}
+                        <Heart size={16} className="fill-white" />
+                      </button>
+
+                      <div className="pointer-events-none opacity-0 group-hover/heart:opacity-100 transition-opacity duration-200 absolute top-full right-0 mt-3 whitespace-nowrap px-3 py-1.5 rounded-xl bg-gray-950/95 text-white text-[11px] font-bold shadow-xl border border-white/10 z-50">
+                        {redirectTooltip}
+                      </div>
+                    </div>
+                  </div>
                 </div>
 
                 {/* Mobil & Tabletă Top Bar (Dreapta): [Temă → Traducere → Eco] */}
@@ -519,7 +566,6 @@ const Navbar = () => {
           </nav>
         </div>
 
-        {/* Mini-notificare 2s când se comută Eco Mode */}
         <AnimatePresence>
           {ecoToast && (
             <motion.div
@@ -541,7 +587,7 @@ const Navbar = () => {
         </AnimatePresence>
       </header>
 
-      {/* ── Buton Plutitor Compact în Colțul Jos-Dreapta (nu mai acoperă statisticile sau copyright-ul) ── */}
+      {/* Buton Plutitor Compact în Colțul Jos-Dreapta */}
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
@@ -567,11 +613,10 @@ const Navbar = () => {
         </span>
       </button>
 
-      {/* ── Side Drawer Mobil cu Blur fin pe stânga & fundal 100% blocat la scroll ── */}
+      {/* Side Drawer Mobil */}
       <AnimatePresence>
         {isOpen && (
           <div className="lg:hidden fixed inset-0 z-[80]">
-            {/* Backdrop blurat: blochează touchmove pe fundal + închide meniul la tap */}
             <motion.div
               ref={backdropRef}
               initial={{ opacity: 0 }}
@@ -653,6 +698,29 @@ const Navbar = () => {
                     </Link>
                   );
                 })}
+
+                {/* Item Redirecționare 3,5% în meniul mobil */}
+                <button
+                  type="button"
+                  onClick={handleGoToRedirect35}
+                  className="mt-2 relative flex items-center justify-between px-4 py-3.5 rounded-2xl font-bold text-[15px] bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/35 text-white transition-colors active:scale-[0.98] cursor-pointer text-left"
+                >
+                  <span className="flex items-center gap-3.5">
+                    <span className="relative w-9 h-9 rounded-xl bg-rose-500 text-white flex items-center justify-center">
+                      {isRedirectOpen && !isEcoMode && (
+                        <span className="absolute inset-0 rounded-xl border-2 border-rose-300 animate-ping opacity-70 pointer-events-none" />
+                      )}
+                      <Heart size={16} className="fill-white" />
+                    </span>
+                    <span className="flex flex-col leading-tight">
+                      <span>{isRO ? "Susține BEST (3,5%)" : "Support BEST (3.5%)"}</span>
+                      <span className="text-[11px] font-medium text-rose-200/80">
+                        {isRO ? "Gratuit · Formularul 230" : "Free · Form 230"}
+                      </span>
+                    </span>
+                  </span>
+                  <ChevronRight size={16} className="text-rose-200" />
+                </button>
               </div>
 
               <div
