@@ -127,17 +127,17 @@
     ]
   },
   "redirect35": {
-    "badge": "Formularul 230 · Redirecționare Impozit",
-    "titleStart": "Redirecționează",
+    "badge": "Sprijin gratuit pentru studenți",
+    "titleStart": "Ajută-ne gratuit cu",
     "titleHighlight": "3,5%",
-    "titleEnd": "din impozitul pe venit",
-    "description": "Nu te costă nimic și durează sub 2 minute. Redirecționând 3,5% din impozitul pe venit către BEST Brașov, susții direct organizarea de training-uri gratuite, competiții tehnice și oportunități pentru studenții din Brașov.",
-    "period": "Disponibil anual în perioada 1 Ianuarie – 25 Mai",
-    "zeroCost": "Cost 0 pentru tine",
+    "titleEnd": "din impozitul deja plătit",
+    "description": "Nu este o donație din buzunarul tău și nu te costă absolut nimic. Statul îți permite să alegi ca 3,5% din impozitul pe venit pe care oricum l-ai plătit deja să meargă către asociația noastră, în loc să rămână la bugetul de stat. Durează sub 2 minute, nu implică nicio obligație și ne ajută direct să organizăm cursuri și evenimente gratuite pentru studenții din Brașov.",
+    "period": "Se poate completa anual în perioada 1 Ianuarie – 25 Mai",
+    "zeroCost": "Nu te costă nimic",
     "closedBtn": "Formular închis momentan",
-    "closedNote": "Se activează pe 1 Ianuarie (perioada 1 Ianuarie – 25 Mai).",
-    "openBtn": "Completează Formularul",
-    "openNote": "Completare online în 2 minute · Până pe 25 Mai."
+    "closedNote": "Se redeschide pe 1 Ianuarie (perioada 1 Ianuarie – 25 Mai).",
+    "openBtn": "Completează Formularul 230",
+    "openNote": "Online, în sub 2 minute · Valabil până pe 25 Mai."
   },
 
   "_SECTIUNEA_3": "---------------- 3. PAGINA DEPARTAMENTE ----------------",
@@ -345,7 +345,7 @@
       },
       "gala": {
         "title": "Gala Aniversară",
-        "desc": "Gala Aniversară este un eveniment pe care îl organizăm o dată la 5 ani (cel mai recent fiind în 2025, la împlinirea a 25 de ani de activitate). În cadrul acesteia, ne prezentăm activitatea partenerilor noștri tehnici și academici și le mulțumim public pentru tot sprijinul acordat."
+        "desc": "Gala Aniversară este un eveniment pe care îl organizăm o dată la 5 ani (cel mai recent fiind în 2025, la împlinirea a 27 de ani de activitate). În cadrul acesteia, ne prezentăm activitatea partenerilor noștri tehnici și academici și le mulțumim public pentru tot sprijinul acordat."
       }
     },
     "internal": {

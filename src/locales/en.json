@@ -127,17 +127,17 @@
     ]
   },
   "redirect35": {
-    "badge": "Form 230 · Tax Redirection",
-    "titleStart": "Redirect",
+    "badge": "Free support for students",
+    "titleStart": "Support us for free with",
     "titleHighlight": "3.5%",
-    "titleEnd": "of your income tax",
-    "description": "It costs you nothing and takes under 2 minutes. By redirecting 3.5% of your annual income tax to BEST Brașov, you directly support free trainings, technical competitions, and student opportunities in Brașov.",
+    "titleEnd": "of your existing tax",
+    "description": "This is not a donation from your own pocket and costs you nothing. The state lets you choose to direct 3.5% of the income tax you have already paid toward our student organization instead of the state budget. It takes under 2 minutes, creates no obligations, and directly helps us organize free workshops and events for students in Brașov.",
     "period": "Available every year between January 1 – May 25",
     "zeroCost": "Zero cost for you",
     "closedBtn": "Form Currently Closed",
     "closedNote": "Opens on January 1 (available Jan 1 – May 25).",
     "openBtn": "Fill Out Form 230",
-    "openNote": "Quick online submission · Valid until May 25."
+    "openNote": "Online, in under 2 minutes · Valid until May 25."
   },
 
   "_SECTION_3": "---------------- 3. DEPARTMENTS PAGE ----------------",
@@ -345,7 +345,7 @@
       },
       "gala": {
         "title": "Anniversary Gala",
-        "desc": "The Anniversary Gala is an event that we organize every 5 years, the most recent one was in 2025 when we celebrated 25 years of activity. Within it, we present our activity to all partners, be they technical or academic, and publicly thank them for all the help provided."
+        "desc": "The Anniversary Gala is an event that we organize every 5 years, the most recent one was in 2025 when we celebrated 27 years of activity. Within it, we present our activity to all partners, be they technical or academic, and publicly thank them for all the help provided."
       }
     },
     "internal": {
