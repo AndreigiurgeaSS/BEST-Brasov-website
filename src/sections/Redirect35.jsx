@@ -9,7 +9,10 @@ const Redirect35 = () => {
   const formUrl = siteConfig.redirect35?.url || "https://redirectioneaza.ro/";
 
   return (
-    <section className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 relative">
+    <section
+      id="redirect-35"
+      className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 relative scroll-mt-20"
+    >
       <div className="max-w-5xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
