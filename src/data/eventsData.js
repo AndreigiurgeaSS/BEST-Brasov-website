@@ -61,7 +61,7 @@ export const externalEvents = [
     titleKey: "eventsData.external.gala.title",
     descKey: "eventsData.external.gala.desc",
     image: "/images/events/GalaAniversare.webp",
-    // photos: ["/images/events/gala1.webp", "/images/events/gala2.webp"],
+    photos: ["/images/events/gala1.webp", "/images/events/gala2.webp"],
   },
 ];
 
@@ -69,16 +69,16 @@ export const internalEvents = [
   {
     titleKey: "eventsData.internal.mw.title",
     descKey: "eventsData.internal.mw.desc",
-    image: "/images/events/Mw.webp",
-    // photos: ["/images/events/mw1.webp", "/images/events/mw2.webp"],
+    //image: "/images/events/Mw.webp",
+    photos: ["/images/events/Mw.webp", "/images/events/mw2.webp"],
     // startDate: "2026-11-20",
     // endDate: "2026-11-22",
   },
   {
     titleKey: "eventsData.internal.ai.title",
     descKey: "eventsData.internal.ai.desc",
-    image: "/images/events/AI.webp",
-    // photos: ["/images/events/ai1.webp", "/images/events/ai2.webp"],
+    //image: "/images/events/AI.webp",
+    photos: ["/images/events/AI.webp", "/images/events/ai2.webp"],
     // date: "2026-12-12",
   },
 ];
